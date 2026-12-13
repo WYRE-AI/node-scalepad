@@ -22,6 +22,10 @@ Releases are cut automatically by semantic-release from conventional commits.
 
 ## [Unreleased]
 
+### Changed
+
+- **Node.js 22 is now the minimum supported version.** `engines.node` moves from `>=20.0.0` to `>=22.0.0`, and the release workflow now tests on Node 22.x and 26.x instead of 20.x and 22.x. Node 20 is no longer supported.
+
 ### Added
 
 - **Release workflow no longer persists a write-scoped git credential across `npm ci`.** The release job declares `contents: write`, which overrides this repo's read-only default workflow permission, so `actions/checkout`'s default persisted credential was write-scoped and lived in `.git/config` through dependency install, build and test — readable by any compromised dependency lifecycle script. `persist-credentials: false` is semantic-release's own documented GitHub Actions recipe; it authenticates its pushes from `GITHUB_TOKEN` directly and never needed the persisted credential. (CWE-250)
