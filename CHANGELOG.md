@@ -22,6 +22,10 @@ Releases are cut automatically by semantic-release from conventional commits.
 
 ## [Unreleased]
 
+### Security
+
+- Bump vite to 7.3.8 (via vitest ^3.2.4) to fix CVE-2026-140097 / GHSA-p4f5-76q4-ffq7 in the dev server (WYREAI-2194).
+
 ### Changed
 
 - **Node.js 22 is now the minimum supported version.** `engines.node` moves from `>=20.0.0` to `>=22.0.0`, and the release workflow now tests on Node 22.x and 26.x instead of 20.x and 22.x. Node 20 is no longer supported.
